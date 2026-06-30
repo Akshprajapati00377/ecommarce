@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AERO-Type Mechanical Keyboard | Precision Engineered</title>
+    <style>
+        /* --- DESIGN VARIABLES --- */
+        :root {
+            --bg-main: #0b0c10;
+            --bg-card: #1f2833;
+            --accent: #45f3ff;
+            --accent-glow: rgba(69, 243, 255, 0.2);
+            --text-pure: #ffffff;
+            --text-body: #c5a880;
+            --text-muted: #757575;
+            --border: rgba(255, 255, 255, 0.08);
+            --sans: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* --- GLOBAL BASICS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--sans);
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-pure);
+            padding-top: 5rem;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-decoration: none;
+            color: var(--text-pure);
+        }
+
+        .brand-logo span {
+            color: var(--accent);
+        }
+
+        /* --- PRODUCT CONTAINER LAYOUT --- */
+        .product-container {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+        }
+
+        /* --- LEFT COLUMN: GALLERY STAGE --- */
+        .product-gallery {
+            position: sticky;
+            top: 7rem;
+            height: fit-content;
+        }
+
+        .main-display {
+            width: 100%;
+            height: 480px;
+            background-color: #13151c;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .main-display svg {
+            width: 75%;
+            height: auto;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+        }
+
+        /* Gentle idle floating animation on the main showcase asset */
+        .main-display:hover svg {
+            transform: scale(1.04) translateY(-5px);
+        }
+
+        .thumbnails-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .thumb {
+            background-color: #13151c;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .thumb svg {
+            width: 90%;
+            height: auto;
+        }
+
+        .thumb.active, .thumb:hover {
+            border-color: var(--accent);
+            background-color: rgba(69, 243, 255, 0.03);
+        }
+
+        /* --- RIGHT COLUMN: PRODUCT META & ACTIONS --- */
+        .product-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tag {
+            align-self: flex-start;
+            background-color: rgba(69, 243, 255, 0.1);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.35rem 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 1.2rem;
+        }
+
+        .product-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 0.8rem;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .current-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .original-price {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .product-desc {
+            color: #a0aec0;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        /* CONFIGURATION OPTIONS */
+        .option-group {
+            margin-bottom: 2rem;
+        }
+
+        .option-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #718096;
+            margin-bottom: 0.8rem;
+        }
+
+        .radio-selectors {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .radio-selectors label {
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .radio-selectors input[type="radio"] {
+            display: none;
+        }
+
+        .radio-selectors input[type="radio"]:checked + label {
+            border-color: var(--accent);
+            background-color: rgba(69, 243, 255, 0.05);
+            color: var(--text-pure);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        /* QUANTITY & BUY BUTTONS */
+        .purchase-actions {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .qty-selector {
+            display: flex;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--text-pure);
+            width: 3.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .qty-input {
+            width: 3rem;
+            background: none;
+            border: none;
+            color: var(--text-pure);
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            background-color: var(--text-pure);
+            color: var(--bg-main);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- PRODUCT SPEC DETAILS --- */
+        .specs-list {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .spec-label { color: #718096; }
+        .spec-value { font-weight: 600; }
+
+        /* --- RESPONSIVE ADAPTATIONS --- */
+        @media (max-width: 968px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                margin-top: 1rem;
+            }
+            .product-gallery {
+                position: relative;
+                top: 0;
+            }
+            .main-display {
+                height: 350px;
+            }
+            .product-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER AS NAVIGATION FRAME -->
+    <header>
+        <a href="#" class="brand-logo">AERO<span>.</span></a>
+        <span style="font-size: 0.85rem; letter-spacing: 1px; color: var(--text-muted);">E-STORE Showcase</span>
+    </header>
+
+    <!-- CORE PRODUCT VIEW STAGE -->
+    <main class="product-container">
+        
+        <!-- LEFT REGION: MULTI-IMAGE GRAPHIC INTERACTIVE GALLERIES -->
+        <section class="product-gallery">
+            <div class="main-display" id="mainDisplay">
+                <!-- SVG Vector 1 Framework: Active State Default -->
+                <svg id="svgAsset" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="50" width="360" height="100" rx="10" fill="#1e222b" stroke="#45f3ff" stroke-width="2" />
+                    <!-- Visual Keycaps Simulation -->
+                    <rect x="35" y="65" width="40" height="30" rx="4" fill="#45f3ff" opacity="0.85"/>
+                    <rect x="85" y="65" width="220" height="30" rx="4" fill="#2d323f" stroke="rgba(255,255,255,0.1)"/>
+                    <rect x="315" y="65" width="50" height="30" rx="4" fill="#2d323f" stroke="rgba(255,255,255,0.1)"/>
+                    <rect x="35" y="105" width="330" height="30" rx="4" fill="#2d323f" stroke="rgba(255,255,255,0.1)"/>
+                    <circle cx="370" cy="50" r="4" fill="#45f3ff" />
+                </svg>
+            </div>
+            
+            <!-- STAGED REPLACEMENT THUMBNAIL SYSTEM -->
+            <div class="thumbnails-grid">
+                <div class="thumb active" onclick="switchView(1)">
+                    <svg viewBox="0 0 400 200"><rect x="20" y="50" width="360" height="100" rx="10" fill="#1e222b" stroke="#45f3ff" stroke-width="2" /><rect x="35" y="65" width="40" height="30" rx="4" fill="#45f3ff"/><rect x="85" y="65" width="220" height="30" rx="4" fill="#2d323f"/></svg>
+                </div>
+                <div class="thumb" onclick="switchView(2)">
+                    <svg viewBox="0 0 400 200"><rect x="20" y="50" width="360" height="100" rx="10" fill="#2d323f" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="35" y="65" width="330" height="70" rx="6" fill="#1a1c23"/><line x1="45" y1="100" x2="355" y2="100" stroke="#45f3ff" stroke-width="3"/></svg>
+                </div>
+                <div class="thumb" onclick="switchView(3)">
+                    <svg viewBox="0 0 400 200"><rect x="50" y="30" width="300" height="140" rx="8" fill="#1e222b" stroke="rgba(255,255,255,0.2)"/><circle cx="200" cy="100" r="30" fill="none" stroke="#45f3ff" stroke-width="3"/><path d="M190 100 L210 100 M200 90 L200 110" stroke="#45f3ff" stroke-width="2"/></svg>
+                </div>
+                <div class="thumb" onclick="switchView(4)">
+                    <svg viewBox="0 0 400 200"><rect x="80" y="40" width="240" height="120" rx="12" fill="#1e222b" stroke="rgba(255,255,255,0.2)"/><path d="M110 70 L290 70 M110 100 L290 100 M110 130 L220 130" stroke="#45f3ff" stroke-width="3" stroke-linecap="round"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT REGION: COPYWRITING AND CHECKOUT OPTIONS -->
+        <section class="product-details">
+            <span class="tag">In Stock / Next-Gen Hardware</span>
+            <h1 class="product-title">AERO-Type Mechanical Keyboard</h1>
+            
+            <div class="price-row">
+                <span class="current-price">$189.00</span>
+                <span class="original-price">$225.00</span>
+            </div>
+
+            <p class="product-desc">
+                An elite 75% typing deck built inside an acoustic-dampened, solid CNC-milled aluminum frame. Engineered with hot-swappable linear mechanical switches and per-key reactive lighting profiles to elevate your tactical performance workspace.
+            </p>
+
+            <!-- CHOICE CONTROLS 1: SWITCH TYPE -->
+            <div class="option-group">
+                <div class="option-label">Select Core Switch Type</div>
+                <div class="radio-selectors">
+                    <div>
+                        <input type="radio" id="switch1" name="switches" checked>
+                        <label Skinner for="switch1">Linear Cyan (Silent)</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="switch2" name="switches">
+                        <label for="switch2">Tactile Amber (Clicky)</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHOICE CONTROLS 2: CONNECTIVITY FRAME -->
+            <div class="option-group">
+                <div class="option-label">Connectivity Model</div>
+                <div class="radio-selectors">
+                    <div>
+                        <input type="radio" id="conn1" name="connect" checked>
+                        <label for="conn1">Tri-Mode Wireless</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="conn2" name="connect">
+                        <label for="conn2">Classic Braided USB-C</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUANTITY AND SYSTEM COMMIT BUTTONS -->
+            <div class="purchase-actions">
+                <div class="qty-selector">
+                    <button class="qty-btn" onclick="adjustQty(-1)">-</button>
+                    <input type="text" class="qty-input" id="qtyBox" value="1" readonly>
+                    <button class="qty-btn" onclick="adjustQty(1)">+</button>
+                </div>
+                <button class="add-to-cart" onclick="alert('Item successfully staged to cart mockup pipeline!')">Add To Cart</button>
+            </div>
+
+            <!-- DATA MATRIX SPEC SHEET -->
+            <div class="specs-list">
+                <div class="option-label" style="margin-bottom: 1rem;">Technical Specifications</div>
+                <div class="spec-item"><span class="spec-label">Form Factor</span><span class="spec-value">75% Compact Layout (84 Keys)</span></div>
+                <div class="spec-item"><span class="spec-label">Chassis Material</span><span class="spec-value">6063 Milled Anodized Aluminum</span></div>
+                <div class="spec-item"><span class="spec-label">Mounting Architecture</span><span class="spec-value">Gasket Mounted with Poron Dampener</span></div>
+                <div class="spec-item"><span class="spec-label">Polling Rate Range</span><span class="spec-value">1000Hz via 2.4Ghz Wireless Mode</span></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LIGHTWEIGHT VIEW CONTROL ROUTINES -->
+    <script>
+        // Array holding dynamically altered versions of inside Vector Assets to simulate multi-photo updates
+        const vectorViews = {
+            1: `<svg id="svgAsset" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="50" width="360" height="100" rx="10" fill="#1e222b" stroke="#45f3ff" stroke-width="2" /><rect x="35" y="65" width="40" height="30" rx="4" fill="#45f3ff" opacity="0.85"/><rect x="85" y="65" width="220" height="30" rx="4" fill="#2d323f" stroke="rgba(255,255,255,0.1)"/><rect x="315" y="65" width="50" height="30" rx="4" fill="#2d323f" stroke="rgba(255,255,255,0.1)"/><rect x="35" y="105" width="330" height="30" rx="4" fill="#2d323f" stroke="rgba(255,255,255,0.1)"/><circle cx="370" cy="50" r="4" fill="#45f3ff" /></svg>`,
+            2: `<svg id="svgAsset" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="50" width="360" height="100" rx="10" fill="#2d323f" stroke="rgba(255,255,255,0.2)" stroke-width="2" /><rect x="35" y="65" width="330" height="70" rx="6" fill="#1a1c23"/><line x1="45" y1="100" x2="355" y2="100" stroke="#45f3ff" stroke-width="3" stroke-dasharray="10 5"/><text x="45" y="85" fill="#718096" font-size="10" font-family="sans-serif">INTERNAL HOT-SWAP PCB BASE</text></svg>`,
+            3: `<svg id="svgAsset" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="30" width="300" height="140" rx="8" fill="#1e222b" stroke="rgba(255,255,255,0.2)"/><circle cx="200" cy="100" r="30" fill="none" stroke="#45f3ff" stroke-width="3"/><path d="M190 100 L210 100 M200 90 L200 110" stroke="#45f3ff" stroke-width="2"/><text x="115" y="155" fill="#ffffff" font-size="11">PRE-LUBED LINEAR SWITCH</text></svg>`,
+            4: `<svg id="svgAsset" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect x="80" y="40" width="240" height="120" rx="12" fill="#1e222b" stroke="rgba(255,255,255,0.2)"/><path d="M110 70 L290 70 M110 100 L290 100 M110 130 L220 130" stroke="#45f3ff" stroke-width="3" stroke-linecap="round"/><text x="110" y="150" fill="#718096" font-size="9">ACOUSTIC PORON FOAM LAYERS</text></svg>`
+        };
+
+        function switchView(viewId) {
+            // Update main showcase canvas
+            document.getElementById('mainDisplay').innerHTML = vectorViews[viewId];
+            
+            // Adjust active thumbnail border styling
+            const thumbs = document.querySelectorAll('.thumb');
+            thumbs.forEach((thumb, index) => {
+                if (index === (viewId - 1)) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+        }
+
+        function adjustQty(amount) {
+            const qtyBox = document.getElementById('qtyBox');
+            let currentVal = parseInt(qtyBox.value);
+            currentVal += amount;
+            if (currentVal < 1) currentVal = 1;
+            qtyBox.value = currentVal;
+        }
+    </script>
+</body>
+</html>
