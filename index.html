@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AERO - The Future of Motion</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0a0a0c;
+            --accent-blue: #00f3ff;
+            --text-light: #f5f5f7;
+            --text-muted: #86868b;
+            --card-bg: #16161a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(10,10,12,0.8), rgba(10,10,12,0));
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 10%;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.5s;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.8s;
+        }
+
+        .btn-container {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.1s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--text-light);
+            color: var(--bg-dark);
+            margin-right: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.05);
+            border-color: var(--text-light);
+        }
+
+        /* Hero Car Canvas/Visual Asset Simulation */
+        .hero-bg-car {
+            position: absolute;
+            bottom: -5%;
+            width: 85%;
+            max-width: 1200px;
+            height: auto;
+            opacity: 0;
+            transform: scale(0.95) translateX(50px);
+            animation: carEntrance 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s;
+            z-index: 1;
+            pointer-events: none;
+            filter: drop-shadow(0 0 50px rgba(0, 243, 255, 0.15));
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 10rem 10%;
+            background-color: #0d0d11;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-header p {
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 243, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* --- ANIMATIONS KEYS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes carEntrance {
+            from { opacity: 0; transform: scale(0.92) translateX(120px); }
+            to { opacity: 0.85; transform: scale(1) translateX(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .hero { padding-top: 4rem; }
+            .hero-bg-car { width: 100%; bottom: 5%; }
+            .btn { width: 100%; text-align: center; margin-bottom: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#" class="logo">AERO<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Models</a></li>
+            <li><a href="#features">Innovation</a></li>
+            <li><a href="#">Charging</a></li>
+            <li><a href="#">Shop</a></li>
+        </ul>
+        <a href="#" class="btn btn-secondary" style="padding: 0.5rem 1.5rem; font-size: 0.85rem; border-radius: 20px;">Order Now</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-tagline">Now Accepting Reservations</p>
+            <h1 class="hero-title">The Purest Form of Electric Luxury</h1>
+            <p class="hero-desc">Experience up to 520 miles of pure hyper-engineered range, track-tested aerodynamics, and an uncompromising cockpit designed around the driver.</p>
+            <div class="btn-container">
+                <a href="#features" class="btn btn-primary">Explore Features</a>
+                <a href="#" class="btn btn-secondary">Design Yours</a>
+            </div>
+        </div>
+        
+        <!-- SVG Vector Car Graphic simulating a high-end EV silhouette -->
+        <svg class="hero-bg-car" viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="carGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#00f3ff" stop-opacity="0.1"/>
+                    <stop offset="50%" stop-color="#00f3ff" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#00f3ff" stop-opacity="0.2"/>
+                </linearGradient>
+            </defs>
+            <!-- Car Body Line -->
+            <path d="M100 280 C 120 270, 180 260, 220 220 C 280 170, 400 110, 550 110 C 680 110, 850 140, 920 200 C 950 220, 970 260, 960 280 L 920 295 L 800 295 C 790 260, 740 260, 730 295 L 350 295 C 340 260, 290 260, 280 295 L 140 295 Z" stroke="url(#carGlow)" stroke-width="3" fill="none" />
+            <!-- Headlight / Accent Glow -->
+            <path d="M 890 205 Q 930 215 940 230" stroke="#00f3ff" stroke-width="4" stroke-linecap="round" />
+            <path d="M 120 275 Q 160 265 190 250" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+            <!-- Wheels outline -->
+            <circle cx="310" cy="295" r="38" stroke="#00f3ff" stroke-width="1.5" fill="#0a0a0c" />
+            <circle cx="310" cy="295" r="15" stroke="rgba(255,255,255,0.2)" fill="none" />
+            <circle cx="760" cy="295" r="38" stroke="#00f3ff" stroke-width="1.5" fill="#0a0a0c" />
+            <circle cx="760" cy="295" r="15" stroke="rgba(255,255,255,0.2)" fill="none" />
+            <!-- Ground Line Reflection -->
+            <line x1="50" y1="334" x2="950" y2="334" stroke="rgba(0, 243, 255, 0.3)" stroke-width="1" />
+        </svg>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <p>Engineering Excellence</p>
+            <h2>Designed Without Compromise</h2>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>0-60 mph in 1.89s</h3>
+                <p>An tri-motor powertrain pushes institutional limits, handling instantaneous torque vectors with relentless precision.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌀</div>
+                <h3>0.197 Drag Coefficient</h3>
+                <p>Every curve, vent, and air curtain is calculated to slice through crosswinds, breaking efficiency records effortlessly.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🖥️</div>
+                <h3>Monolithic Cockpit</h3>
+                <p>A unified 34-inch 5K curved display floats seamlessly above an understated dashboard stitched in sustainable materials.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERSECTION OBSERVER SCRIPT FOR SCROLL ANIMATIONS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            
+            const observerOptions = {
+                root: null,
+                threshold: 0.15,
+                rootMargin: '0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Add slight staggered delay to grid cards
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 150);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            cards.forEach(card => observer.observe(card));
+        });
+    </script>
+</body>
+</html>
